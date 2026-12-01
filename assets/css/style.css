@@ -1,0 +1,231 @@
+/* ============================================
+   STYLE.CSS
+   Styling kustom tambahan di atas Bootstrap 5
+   ============================================ */
+
+/* --- Import Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-light: #6366f1;
+    --primary-dark: #4338ca;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --bg-body: #f1f5f9;
+    --card-shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --card-shadow-hover: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* --- Navbar --- */
+.navbar-custom {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    box-shadow: 0 2px 10px rgba(79,70,229,.3);
+}
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: #fff !important;
+    font-weight: 600;
+}
+.navbar-custom .nav-link:hover {
+    color: #c7d2fe !important;
+}
+
+/* --- Stat Cards --- */
+.stat-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    transition: transform .2s, box-shadow .2s;
+    overflow: hidden;
+}
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+.stat-card .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.stat-card .stat-label {
+    font-size: .85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Warna stat card */
+.stat-total  .stat-icon { background: #e0e7ff; color: var(--primary); }
+.stat-done   .stat-icon { background: #d1fae5; color: var(--success); }
+.stat-undone .stat-icon { background: #fef3c7; color: var(--warning); }
+
+/* --- Task Table --- */
+.table-tasks {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+.table-tasks thead {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+}
+.table-tasks thead th {
+    font-weight: 600;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: 14px 16px;
+    border: none;
+}
+.table-tasks tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+}
+.table-tasks tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* --- Badge Prioritas --- */
+.badge-prioritas {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.badge-tinggi  { background: #fef2f2; color: #dc2626; }
+.badge-sedang  { background: #fffbeb; color: #d97706; }
+.badge-rendah  { background: #ecfdf5; color: #059669; }
+
+/* --- Badge Status --- */
+.badge-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.badge-selesai      { background: #d1fae5; color: #065f46; }
+.badge-belum        { background: #fee2e2; color: #991b1b; }
+
+/* --- Buttons --- */
+.btn-primary-custom {
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 24px;
+    transition: background .2s;
+}
+.btn-primary-custom:hover {
+    background: var(--primary-dark);
+}
+
+/* --- Auth Pages --- */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+}
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+    padding: 40px;
+    width: 100%;
+    max-width: 440px;
+}
+.auth-card h2 {
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+.auth-card .subtitle {
+    color: #94a3b8;
+    font-size: .9rem;
+    margin-bottom: 28px;
+}
+
+/* --- Form --- */
+.form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    padding: 32px;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: .875rem;
+    color: #334155;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .stat-card .stat-number {
+        font-size: 1.5rem;
+    }
+    .table-tasks {
+        font-size: .85rem;
+    }
+    .auth-card {
+        padding: 28px;
+    }
+}
+
+/* --- Empty State --- */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+/* --- Alert --- */
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+/* --- Deadline styling --- */
+.deadline-overdue {
+    color: var(--danger);
+    font-weight: 600;
+}
+.deadline-soon {
+    color: var(--warning);
+    font-weight: 600;
+}
+.deadline-ok {
+    color: #64748b;
+}
